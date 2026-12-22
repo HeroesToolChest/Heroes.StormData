@@ -526,6 +526,8 @@ public sealed class HeroesSourceBaseTests
             MapLink = string.Empty,
             MapSize = (1, 1),
             ReplayPreviewImagePath = string.Empty,
+            CustomMinimapImagePath = string.Empty,
+            MinimapHoverImagePath = string.Empty,
             LoadingScreenImagePath = string.Empty,
             LayoutFilePath = string.Empty,
             LayoutLoadingScreenFrame = string.Empty,

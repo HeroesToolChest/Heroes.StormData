@@ -795,6 +795,8 @@ public sealed class HeroesLoader
             MapLink = s2mvProperties.MapLink,
             MapSize = (s2mvProperties.MapSize.Width, s2mvProperties.MapSize.Height),
             ReplayPreviewImagePath = s2mvProperties.PreviewLargeImage,
+            CustomMinimapImagePath = s2mvProperties.CustomMinimapImage,
+            MinimapHoverImagePath = s2mvProperties.MinimapHoverImage,
             LoadingScreenImagePath = s2mvProperties.LoadingImage,
             LayoutFilePath = s2mvProperties.CustomLayout,
             LayoutLoadingScreenFrame = s2mvProperties.CustomFrame,

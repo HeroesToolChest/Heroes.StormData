@@ -82,6 +82,8 @@ internal sealed class FileDepotCacheTests
         volskaya.LoadingImage.Should().Be(Path.Combine("assets", "textures", "storm_ui_homescreenbackground_volskaya.dds"));
         volskaya.MapSize.Should().Be(new MapSize(248, 208));
         volskaya.PreviewLargeImage.Should().Be(Path.Combine("assets", "textures", "storm_ui_homescreenbackground_volskaya.dds"));
+        volskaya.CustomMinimapImage.Should().Be("customminimap.dds");
+        volskaya.MinimapHoverImage.Should().Be("customminimap_hover.dds");
         volskaya.CustomLayout.Should().Be(Path.Combine("ui", "layout", "loadingscreens", "volskaya_loading.stormlayout"));
         volskaya.CustomFrame.Should().Be("Volskaya_Loading/ScreenMapLoading_Volskaya");
         volskaya.MapDependencies.Should().ContainSingle().Which.Should().Be(new MapDependency()
@@ -111,6 +113,8 @@ internal sealed class FileDepotCacheTests
         cursedHollow.LoadingImage.Should().Be(Path.Combine("assets", "textures", "ui_ingame_mapmechanic_loadscreen_cursedhollow.dds"));
         cursedHollow.MapSize.Should().Be(new MapSize(256, 216));
         cursedHollow.PreviewLargeImage.Should().Be("replayspreviewimage.tga");
+        cursedHollow.CustomMinimapImage.Should().Be("customminimap.dds");
+        cursedHollow.MinimapHoverImage.Should().Be("customminimap_hover.dds");
         cursedHollow.CustomLayout.Should().Be(Path.Combine("ui", "layout", "loadingscreens", "cursedhollow_loading.stormlayout"));
         cursedHollow.CustomFrame.Should().Be("CursedHollow_Loading/ScreenMapLoading_CursedHollow");
         cursedHollow.MapDependencies.Should().ContainSingle().Which.Should().Be(new MapDependency()

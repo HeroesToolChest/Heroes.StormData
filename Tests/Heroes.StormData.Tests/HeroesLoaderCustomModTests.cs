@@ -590,6 +590,8 @@ public sealed class HeroesLoaderCustomModTests
         MapLink = $"{name}Link",
         MapSize = (256, 216),
         ReplayPreviewImagePath = "Assets/Textures/preview.dds",
+        CustomMinimapImagePath = "CustomMiniMap.dds",
+        MinimapHoverImagePath = "CustomMiniMap_Hover.dds",
         LoadingScreenImagePath = "Assets/Textures/loading.dds",
         LayoutFilePath = "TestLayoutFiles/Loading.StormLayout",
         LayoutLoadingScreenFrame = "ScreenMapLoading",

@@ -44,6 +44,26 @@ public sealed class StormMap
     public required string ReplayPreviewImagePath { get; init; }
 
     /// <summary>
+    /// Gets the file path of the map's custom minimap image.
+    /// This is pulled from the s2mv file.
+    /// <para>
+    /// The file path is relative to the s2ma file (the mpq file). For some maps the image is instead in the <c>base.stormassets</c> or <c>base.stormdata</c> directory
+    /// of the s2ma file, or has a different file extension (<c>.tga</c> instead of <c>.dds</c>).
+    /// </para>
+    /// </summary>
+    public required string CustomMinimapImagePath { get; init; }
+
+    /// <summary>
+    /// Gets the file path of the map's minimap hover image.
+    /// This is pulled from the s2mv file.
+    /// <para>
+    /// The file path is relative to the s2ma file (the mpq file). For some maps the image is instead in the <c>base.stormassets</c> or <c>base.stormdata</c> directory
+    /// of the s2ma file, or has a different file extension (<c>.tga</c> instead of <c>.dds</c>).
+    /// </para>
+    /// </summary>
+    public required string MinimapHoverImagePath { get; init; }
+
+    /// <summary>
     /// Gets the file path of the background image used during the map loading screen.
     /// The is pulled from the s2mv file.
     /// <para>

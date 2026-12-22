@@ -131,6 +131,8 @@ internal sealed class ManualStormMod : IStormMod
                 MapLink = stormMap.MapLink,
                 MapSize = new MapSize(stormMap.MapSize.X, stormMap.MapSize.Y),
                 PreviewLargeImage = stormMap.ReplayPreviewImagePath,
+                CustomMinimapImage = stormMap.CustomMinimapImagePath,
+                MinimapHoverImage = stormMap.MinimapHoverImagePath,
                 LoadingImage = stormMap.LoadingScreenImagePath,
                 CustomLayout = stormMap.LayoutFilePath,
                 CustomFrame = stormMap.LayoutLoadingScreenFrame,

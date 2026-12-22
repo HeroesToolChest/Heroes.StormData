@@ -83,6 +83,8 @@ internal static class S2MVFileParser
             LoadingImage = PathNormalizer.NormalizePath(loadingElement.GetProperty("Image").GetString()),
             MapSize = new MapSize(mapInfoSizeElement.GetProperty("x").GetDouble(), mapInfoSizeElement.GetProperty("y").GetDouble()),
             PreviewLargeImage = PathNormalizer.NormalizePath(propertiesElement.GetProperty("PreviewLargeImage").GetString()),
+            CustomMinimapImage = PathNormalizer.NormalizePath(propertiesElement.GetProperty("CustomMinimap").GetString()),
+            MinimapHoverImage = PathNormalizer.NormalizePath(propertiesElement.GetProperty("MinimapHoverImage").GetString()),
             CustomLayout = PathNormalizer.NormalizePath(loadingElement.GetProperty("CustomLayout").GetString()),
             CustomFrame = loadingElement.GetProperty("CustomFrame").GetString() ?? string.Empty,
             DocInfoIconFile = PathNormalizer.NormalizePath(infoElement.GetProperty("IconFile").GetString()),

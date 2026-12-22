@@ -29,6 +29,12 @@ internal sealed class S2MVProperties : S2MapPropertiesBase
     // MapInfo:Properties:PreviewLargeImage
     public string PreviewLargeImage { get; init; } = string.Empty;
 
+    // MapInfo:Properties:CustomMinimap
+    public string CustomMinimapImage { get; init; } = string.Empty;
+
+    // MapInfo:Properties:MinimapHoverImage
+    public string MinimapHoverImage { get; init; } = string.Empty;
+
     // MapInfo:Properties:Loading:Image
     public string LoadingImage { get; init; } = string.Empty;
 
