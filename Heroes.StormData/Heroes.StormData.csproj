@@ -4,11 +4,11 @@
     <TargetFrameworks>net10.0;net11.0</TargetFrameworks>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
-    <Version>2.0.0-alpha.22</Version>
+    <Version>2.0.0</Version>
     <GenerateDocumentationFile>True</GenerateDocumentationFile>
     <Authors>Kevin Oliva</Authors>
-    <Copyright>Copyright © 2027 - Kevin Oliva</Copyright>
-    <Description></Description>
+    <Copyright>Copyright © 2024 - 2027 Kevin Oliva</Copyright>
+    <Description>Loads and reads the Heroes of the Storm game data (XML, gamestrings, styles, and files) from a local installation, online, or extracted files.</Description>
     <PackageProjectUrl>https://github.com/HeroesToolChest/Heroes.StormData</PackageProjectUrl>
     <RepositoryUrl>https://github.com/HeroesToolChest/Heroes.StormData</RepositoryUrl>
     <PackageReleaseNotes>https://github.com/HeroesToolChest/Heroes.StormData/releases</PackageReleaseNotes>
@@ -35,8 +35,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <PackageReference Include="Heroes.LocaleText" Version="2.0.0-alpha.7" />
-    <PackageReference Include="Heroes.MpqTool" Version="1.5.0" />
+    <PackageReference Include="Heroes.LocaleText" Version="2.0.0" />
+    <PackageReference Include="Heroes.MpqTool" Version="1.5.1" />
     <PackageReference Include="StyleCop.Analyzers" Version="1.4.47-beta">
       <PrivateAssets>all</PrivateAssets>
       <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
