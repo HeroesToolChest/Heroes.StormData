@@ -3,16 +3,17 @@
 [![Release](https://img.shields.io/github/release/HeroesToolChest/Heroes.StormData.svg)](https://github.com/HeroesToolChest/Heroes.StormData/releases/latest)
 [![NuGet](https://img.shields.io/nuget/v/Heroes.StormData.svg)](https://www.nuget.org/packages/Heroes.StormData/)
 
-Heroes Storm Data is a .NET library that loads the Heroes of the Storm game data (the `stormmods`, battleground `mapmods`, and gamestrings) and gives read access to it the way the game sees it.
+Heroes Storm Data is a .NET library that loads and reads the Heroes of the Storm game data: its XML, gamestrings, styles, and files. It merges the data as the game does, so an element has its inherited values and any changes from the loaded battleground.
 
 The data can be loaded from a local Heroes of the Storm installation, from Blizzard's online servers, or from extracted files. CASC storage is read with [Heroes.TACTLib](https://github.com/HeroesToolChest/Heroes.TACTLib).
 
-Once loaded, the `StormCatalog` provides:
-- XML elements merged across the base, map, and custom layers, including their `parent` elements and default elements
-- raw and parsed gamestrings, with their data references (`<d ref="..." />` and `<d const="..." />`) calculated from the loaded data
+It provides:
+- XML elements, merged with their `parent` and default elements, and with the loaded map's data
+- raw and parsed gamestrings in any of the game's locales, with their data references (`<d ref="..." />` and `<d const="..." />`) calculated from the loaded data
 - per-level scaling values
 - `.stormstyle` styles and constants
-- layout and asset files
+- battleground maps, with their localized names, sizes, and images
+- layout and asset file lookups, and access to any file in the source, including those in MPQ archives
 - ability link indexes, as used by a replay's game events
 
 ## Usage
@@ -99,6 +100,8 @@ Progress<ProgressInfo> progress = new(p => Console.WriteLine($"[{p.Stage}] {p.Me
 
 using CASCStorage cascStorage = await HeroesLoader.OpenCASCStorageAsync(cascConfig, httpClient, progress, cancellationToken);
 ```
+
+In a console app, `Progress<T>` runs its handler on the thread pool, so the lines can be written out of order. To handle each report in order, pass your own `IProgress<ProgressInfo>` implementation, whose `Report` is called directly.
 
 Set `cascConfig.LogFilePath` to write TACTLib's log to a file while the storage is open.
 
@@ -195,7 +198,7 @@ Catalog names are case-insensitive; `id`s are case-sensitive.
 string raw = stormCatalog.GetGameString("Unit/Name/HeroAbathur");
 
 // parsed: the data references are replaced with their values from the loaded data
-GameStringText parsed = stormCatalog.GetParsedGameString("Button/Tooltip/AbathurSymbiote");
+GameStringText parsed = stormCatalog.GetParsedGameString("Button/Tooltip/MuradinSecondWind");
 
 // for display text, write each level expression as just its value
 parsed.IncludeLevelExpressionsInPlainText = false;
@@ -213,10 +216,10 @@ GameStringText text = stormCatalog.ParseGameString(raw);
 IReadOnlyDictionary<string, string> gameStrings = stormCatalog.GetGameStrings();
 ```
 
-`GameStringText` is from [Heroes.LocaleText](https://github.com/HeroesToolChest/Heroes.LocaleText). In a parsed gamestring, a value that changes with the hero's level is written as a level expression, `{{value:formula:precision}}`, followed by a scaling token in its own tag:
+`GameStringText` is from [Heroes.LocaleText](https://github.com/HeroesToolChest/Heroes.LocaleText). In a parsed gamestring, a value that changes with the hero's level is written as a level expression, `{{value:formula:precision}}`, followed by a scaling token in its own tag. For example, this is part of the `RawText` of the tooltip above:
 
 ```
-restores <c val="#TooltipNumbers">{{55:scaled(55.3,0.0400390625):0}}<c val="#ColorGray">~~0.04~~</c></c> Health per second
+restores <c val="#TooltipNumbers">{{55:scaled(55.3,0.0400390625):0}}</c><c val="#ColorGray">~~0.04~~</c> Health per second
 ```
 
 The value (`55`) is what the tooltip shows at level 0, and the scaling token (`~~0.04~~`) is how much the whole value changes from level 0 to level 1, as a fraction (`0.04` is 4%). The formula and precision are for working out the value at any level, as described in Heroes.LocaleText's [Calculating the Value at a Level](https://github.com/HeroesToolChest/Heroes.LocaleText#calculating-the-value-at-a-level). A value is only written as a level expression when its formula is known; otherwise the value is written on its own, before the scaling token.
@@ -262,7 +265,7 @@ StormFile assetFile = stormCatalog.GetAssetFile("assets/textures/storm_ui_icon_a
 using Stream stream = heroesLoader.GetFile(assetFile);
 ```
 
-A `StormFile` may be an entry in an MPQ archive (`IsInMpqArchive`); `heroesLoader.GetFile` opens it either way.
+A `StormFile` may be an entry in an MPQ archive (`IsInMpqArchive`); `heroesLoader.GetFile` opens it either way. The exception is a [custom mod](#custom-mods)'s file with a CASC source.
 
 ### Ability links
 A replay's game events refer to abilities by index (`m_abilLink`). The catalog gives the same indexes as the game, from the loaded data:
@@ -275,7 +278,7 @@ int abilLink = stormCatalog.GetAbilLink("AlarakDiscordStrike");
 IReadOnlyList<string> abilLinkIds = stormCatalog.GetAbilLinkIds();
 ```
 
-A map's ability links come after the base ones, so load the replay's map first.
+A map's ability links come after the base ones, so load the replay's map first. The indexes can also differ between game versions, so the loaded data should be from the same version as the replay.
 
 ## Files
 The loader opens any file of its source, or an entry in an MPQ archive file (such as a map's `.s2ma` file). Paths are relative to the `mods` directory.
@@ -318,7 +321,7 @@ heroesLoader.LoadCustomMod(customMod);
 heroesLoader.UnloadCustomMods();
 ```
 
-A custom mod can also add style elements, asset texts, asset and layout file paths, and maps (`StormMap`).
+A custom mod can also add style elements, asset texts, asset and layout file paths, and maps (`StormMap`). The asset and layout files are files on disk, so `heroesLoader.GetFile` can open them with extracted files or no source, but not with a CASC source.
 
 ## Threading and cancellation
 - The load and unload methods, and the map methods (which may load the depot cache), must not be called at the same time as each other.
