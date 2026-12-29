@@ -6,7 +6,7 @@ internal sealed class FileStormModTests
     private static readonly string _modsDirectoryPath = MockUnixSupport.Path(@"C:\Heroes\mods");
     private static readonly string _stormModDirectoryPath = Path.Combine(_modsDirectoryPath, "heroesdata.stormmod");
     private static readonly string _baseStormDataPath = Path.Combine(_stormModDirectoryPath, "base.stormdata");
-    private static readonly string _gameDataDirectoryPath = Path.Combine(_baseStormDataPath, "GameData");
+    private static readonly string _gameDataDirectoryPath = Path.Combine(_baseStormDataPath, "gamedata");
 
     private readonly MockFileSystem _fileSystem = new();
     private readonly SourceContainer _sourceContainer = new();
@@ -74,7 +74,7 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_GameDataDirectoryHasXmlFiles_LoadsXmlFilesInDirectory()
     {
         // arrange
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "AbilData.xml"), "$AbilConst");
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "abildata.xml"), "$AbilConst");
         AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "UNITDATA.XML"), "$UnitConst");
 
         FileStormMod fileStormMod = CreateFileStormMod();
@@ -90,7 +90,7 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_GameDataDirectoryHasXmlFiles_StormFileIsNotInMpqArchive()
     {
         // arrange
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "AbilData.xml"), "$AbilConst");
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "abildata.xml"), "$AbilConst");
 
         FileStormMod fileStormMod = CreateFileStormMod();
 
@@ -109,7 +109,7 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_GameDataDirectoryHasXmlFiles_StormFileHasModNameAndFilePath()
     {
         // arrange
-        string filePath = Path.Combine(_gameDataDirectoryPath, "AbilData.xml");
+        string filePath = Path.Combine(_gameDataDirectoryPath, "abildata.xml");
         AddConstXmlFile(filePath, "$AbilConst");
 
         FileStormMod fileStormMod = CreateFileStormMod();
@@ -123,7 +123,7 @@ internal sealed class FileStormModTests
             .Which.Should().BeEquivalentTo(new
             {
                 StormModName = "heroesdata",
-                RelativePath = Path.Combine("heroesdata.stormmod", "base.stormdata", "GameData", "AbilData.xml"),
+                RelativePath = Path.Combine("heroesdata.stormmod", "base.stormdata", "gamedata", "abildata.xml"),
                 FullPath = filePath,
             });
     }
@@ -154,15 +154,15 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_GameDataDirectoryAndGameDataXmlFile_UnlistedDirectoryFilesLoadedFirstThenCatalogsInListedOrder()
     {
         // arrange
-        string directoryFilePath = Path.Combine(_gameDataDirectoryPath, "ZoneData.xml");
-        string firstCatalogFilePath = Path.Combine(_gameDataDirectoryPath, "Heroes", "ZaryaData.xml");
-        string secondCatalogFilePath = Path.Combine(_gameDataDirectoryPath, "Heroes", "AbathurData.xml");
+        string directoryFilePath = Path.Combine(_gameDataDirectoryPath, "zonedata.xml");
+        string firstCatalogFilePath = Path.Combine(_gameDataDirectoryPath, "heroes", "zaryadata.xml");
+        string secondCatalogFilePath = Path.Combine(_gameDataDirectoryPath, "heroes", "abathurdata.xml");
 
         AddConstXmlFile(directoryFilePath, "$ZoneConst");
         AddConstXmlFile(firstCatalogFilePath, "$ZaryaConst");
         AddConstXmlFile(secondCatalogFilePath, "$AbathurConst");
 
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "GameData.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "gamedata.xml"), new MockFileData(
             """
             <Includes>
               <Catalog path="GameData/Heroes/ZaryaData.xml" />
@@ -197,9 +197,9 @@ internal sealed class FileStormModTests
         AddConstXmlFile(behaviorDataFilePath, "$BehaviorConst");
         AddConstXmlFile(soundDataFilePath, "$SoundConst");
         AddConstXmlFile(zoneDataFilePath, "$ZoneConst");
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "Skins", "AurielSkinData.xml"), "$AurielSkinConst");
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "skins", "aurielskindata.xml"), "$AurielSkinConst");
 
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "GameData.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "gamedata.xml"), new MockFileData(
             """
             <Includes>
               <Catalog path="GameData/SoundData.xml" />
@@ -231,7 +231,7 @@ internal sealed class FileStormModTests
         string filePath = Path.Combine(_gameDataDirectoryPath, "AbilData.xml");
         AddConstXmlFile(filePath, "$AbilConst");
 
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "GameData.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "gamedata.xml"), new MockFileData(
             """
             <Includes>
               <Catalog path="GameData/AbilData.xml" />
@@ -252,9 +252,9 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_GameDataXmlFileListsCatalogTwice_LoadsItOnce()
     {
         // arrange
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "Heroes", "HeroData.xml"), "$HeroConst");
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "heroes", "herodata.xml"), "$HeroConst");
 
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "GameData.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "gamedata.xml"), new MockFileData(
             """
             <Includes>
               <Catalog path="GameData/Heroes/HeroData.xml" />
@@ -275,7 +275,7 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_CalledAgain_LoadsXmlFilesAgain()
     {
         // arrange
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "AbilData.xml"), "$AbilConst");
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "abildata.xml"), "$AbilConst");
 
         FileStormMod fileStormMod = CreateFileStormMod();
         fileStormMod.LoadStormFiles();
@@ -292,8 +292,8 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_GameDataSubdirectoryAndNonXmlFiles_DoesNotLoadThem()
     {
         // arrange
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "Heroes", "HeroData.xml"), "$SubdirectoryConst");
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "AbilData.txt"), "$TextFileConst");
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "heroes", "herodata.xml"), "$SubdirectoryConst");
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "abildata.txt"), "$TextFileConst");
 
         FileStormMod fileStormMod = CreateFileStormMod();
 
@@ -308,11 +308,11 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_GameDataXmlFileHasCatalogs_LoadsCatalogFilesFromGameDataDirectory()
     {
         // arrange
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "Heroes", "HeroData.xml"), "$HeroConst");
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "Heroes", "Abathur", "AbathurData.xml"), "$AbathurConst");
-        AddConstXmlFile(Path.Combine(_baseStormDataPath, "Other", "OtherData.xml"), "$OtherConst");
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "heroes", "herodata.xml"), "$HeroConst");
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "heroes", "abathur", "abathurdata.xml"), "$AbathurConst");
+        AddConstXmlFile(Path.Combine(_baseStormDataPath, "other", "otherdata.xml"), "$OtherConst");
 
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "GameData.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "gamedata.xml"), new MockFileData(
             """
             <?xml version="1.0" encoding="us-ascii"?>
             <Includes>
@@ -337,9 +337,9 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_GameDataXmlFileCatalogInDirectoryStartingWithGameData_DoesNotLoadFile()
     {
         // arrange
-        AddConstXmlFile(Path.Combine(_baseStormDataPath, "GameDataExtra", "ExtraData.xml"), "$ExtraConst");
+        AddConstXmlFile(Path.Combine(_baseStormDataPath, "gamedataextra", "extradata.xml"), "$ExtraConst");
 
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "GameData.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "gamedata.xml"), new MockFileData(
             """
             <Includes>
               <Catalog path="GameDataExtra/ExtraData.xml" />
@@ -360,9 +360,9 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_GameDataXmlFileCatalogFileDoesNotExist_SkipsMissingFile()
     {
         // arrange
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "Heroes", "HeroData.xml"), "$HeroConst");
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "heroes", "herodata.xml"), "$HeroConst");
 
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "GameData.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "gamedata.xml"), new MockFileData(
             """
             <Includes>
               <Catalog path="GameData/Heroes/MissingData.xml" />
@@ -384,9 +384,8 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_AssetsTextFileExists_AddsAssetTexts()
     {
         // arrange
-        // the file path is built from the lowercase constants, not the casing on disk
         string filePath = Path.Combine(_baseStormDataPath, "gamedata", "assets.txt");
-        _fileSystem.AddFile(Path.Combine(_gameDataDirectoryPath, "Assets.txt"), new MockFileData("UI/HeroPortrait=Assets\\Textures\\portrait.dds\nUI/Empty="));
+        _fileSystem.AddFile(filePath, new MockFileData("UI/HeroPortrait=Assets\\Textures\\portrait.dds\nUI/Empty="));
 
         FileStormMod fileStormMod = CreateFileStormMod();
 
@@ -405,9 +404,8 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_FontStylesFileExists_AddsStyleConstantAndStyleElements()
     {
         // arrange
-        // the file path is built from the lowercase constants, not the casing on disk
         string filePath = Path.Combine(_baseStormDataPath, "ui", "fontstyles.stormstyle");
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "UI", "FontStyles.StormStyle"), new MockFileData(
+        _fileSystem.AddFile(filePath, new MockFileData(
             """
             <?xml version="1.0" encoding="utf-8" standalone="yes"?>
             <StyleFile>
@@ -439,9 +437,9 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_LayoutDirectoryHasStormLayoutFiles_AddsRelativeUiPaths()
     {
         // arrange
-        string layoutDirectoryPath = Path.Combine(_baseStormDataPath, "UI", "Layout");
+        string layoutDirectoryPath = Path.Combine(_baseStormDataPath, "ui", "layout");
         string rootFilePath = Path.Combine(layoutDirectoryPath, "GameUI.StormLayout");
-        string nestedFilePath = Path.Combine(layoutDirectoryPath, "Heroes", "HeroPanel.stormlayout");
+        string nestedFilePath = Path.Combine(layoutDirectoryPath, "heroes", "HeroPanel.stormlayout");
 
         _fileSystem.AddFile(rootFilePath, new MockFileData(string.Empty));
         _fileSystem.AddFile(nestedFilePath, new MockFileData(string.Empty));
@@ -465,13 +463,13 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_AssetsDirectoryHasDdsFiles_AddsRelativeAssetsPaths()
     {
         // arrange
-        string assetsDirectoryPath = Path.Combine(_stormModDirectoryPath, "base.stormassets", "Assets");
+        string assetsDirectoryPath = Path.Combine(_stormModDirectoryPath, "base.stormassets", "assets");
         string rootFilePath = Path.Combine(assetsDirectoryPath, "Icon.DDS");
-        string nestedFilePath = Path.Combine(assetsDirectoryPath, "Textures", "Portrait.dds");
+        string nestedFilePath = Path.Combine(assetsDirectoryPath, "textures", "Portrait.dds");
 
         _fileSystem.AddFile(rootFilePath, new MockFileData(string.Empty));
         _fileSystem.AddFile(nestedFilePath, new MockFileData(string.Empty));
-        _fileSystem.AddFile(Path.Combine(assetsDirectoryPath, "Textures", "Portrait.png"), new MockFileData(string.Empty));
+        _fileSystem.AddFile(Path.Combine(assetsDirectoryPath, "textures", "Portrait.png"), new MockFileData(string.Empty));
 
         FileStormMod fileStormMod = CreateFileStormMod();
 
@@ -492,11 +490,11 @@ internal sealed class FileStormModTests
     {
         // arrange
         // an ordinal sort would put the upper case names first
-        string layoutDirectoryPath = Path.Combine(_baseStormDataPath, "UI", "Layout");
+        string layoutDirectoryPath = Path.Combine(_baseStormDataPath, "ui", "layout");
         string firstLayoutFilePath = Path.Combine(layoutDirectoryPath, "a.stormlayout");
         string secondLayoutFilePath = Path.Combine(layoutDirectoryPath, "B.stormlayout");
 
-        string assetsDirectoryPath = Path.Combine(_stormModDirectoryPath, "base.stormassets", "Assets");
+        string assetsDirectoryPath = Path.Combine(_stormModDirectoryPath, "base.stormassets", "assets");
         string firstAssetFilePath = Path.Combine(assetsDirectoryPath, "a.dds");
         string secondAssetFilePath = Path.Combine(assetsDirectoryPath, "B.dds");
 
@@ -525,8 +523,8 @@ internal sealed class FileStormModTests
 
         _heroesSource.ModsDirectoryPath.Returns(modsDirectoryPath);
 
-        _fileSystem.AddFile(Path.Combine(stormModDirectoryPath, "base.stormdata", "UI", "Layout", "GameUI.stormlayout"), new MockFileData(string.Empty));
-        _fileSystem.AddFile(Path.Combine(stormModDirectoryPath, "base.stormassets", "Assets", "Icon.dds"), new MockFileData(string.Empty));
+        _fileSystem.AddFile(Path.Combine(stormModDirectoryPath, "base.stormdata", "ui", "layout", "gameui.stormlayout"), new MockFileData(string.Empty));
+        _fileSystem.AddFile(Path.Combine(stormModDirectoryPath, "base.stormassets", "assets", "icon.dds"), new MockFileData(string.Empty));
 
         FileStormMod fileStormMod = new(_fileSystem, _heroesSource, stormModDirectoryPath, StormModType.Base);
 
@@ -545,9 +543,9 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_StormModType_LoadsIntoMatchingDataStorageOnly(StormModType stormModType)
     {
         // arrange
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "AbilData.xml"), "$AbilConst");
-        _fileSystem.AddFile(Path.Combine(_gameDataDirectoryPath, "Assets.txt"), new MockFileData("Key=Value"));
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "UI", "Layout", "GameUI.stormlayout"), new MockFileData(string.Empty));
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "abildata.xml"), "$AbilConst");
+        _fileSystem.AddFile(Path.Combine(_gameDataDirectoryPath, "assets.txt"), new MockFileData("Key=Value"));
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "ui", "layout", "gameui.stormlayout"), new MockFileData(string.Empty));
 
         FileStormMod fileStormMod = CreateFileStormMod(stormModType);
 
@@ -576,7 +574,7 @@ internal sealed class FileStormModTests
         _stormModFactory.CreateFileStormMod(_heroesSource, Path.Combine(_modsDirectoryPath, "core.stormmod"), StormModType.Base).Returns(coreStormMod);
         _stormModFactory.CreateFileStormMod(_heroesSource, Path.Combine(_modsDirectoryPath, "heroes.stormmod"), StormModType.Base).Returns(heroesStormMod);
 
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "Includes.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "includes.xml"), new MockFileData(
             """
             <?xml version="1.0" encoding="utf-8"?>
             <Includes>
@@ -610,7 +608,7 @@ internal sealed class FileStormModTests
 
         _stormModFactory.CreateFileStormMod(_heroesSource, Path.Combine(_modsDirectoryPath, "heroesmapmods", "battlegroundmapmods", "volskayasound.stormmod"), StormModType.Map).Returns(includedStormMod);
 
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "Includes.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "includes.xml"), new MockFileData(
             """
             <?xml version="1.0" encoding="utf-8"?>
             <Includes>
@@ -642,7 +640,7 @@ internal sealed class FileStormModTests
         IStormMod coreStormMod = CreateIncludedStormMod();
         _stormModFactory.CreateFileStormMod(_heroesSource, Path.Combine(modsDirectoryPath, "core.stormmod"), StormModType.Base).Returns(coreStormMod);
 
-        _fileSystem.AddFile(Path.Combine(stormModDirectoryPath, "base.stormdata", "Includes.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(stormModDirectoryPath, "base.stormdata", "includes.xml"), new MockFileData(
             """
             <?xml version="1.0" encoding="utf-8"?>
             <Includes>
@@ -666,7 +664,7 @@ internal sealed class FileStormModTests
         // arrange
         string modsDirectoryPath = MockUnixSupport.Path(@"C:\Heroes\hots_data");
         string stormModDirectoryPath = Path.Combine(modsDirectoryPath, "heroesdata.stormmod");
-        string xmlFilePath = Path.Combine(stormModDirectoryPath, "base.stormdata", "GameData", "test.xml");
+        string xmlFilePath = Path.Combine(stormModDirectoryPath, "base.stormdata", "gamedata", "test.xml");
 
         _heroesSource.ModsDirectoryPath.Returns(modsDirectoryPath);
 
@@ -679,7 +677,7 @@ internal sealed class FileStormModTests
 
         // assert
         fileStormMod.RelativeStormModPath.Should().Be("heroesdata.stormmod");
-        fileStormMod.ModContainer.LoadedXmlFiles.Should().ContainSingle().Which.RelativePath.Should().Be(Path.Combine("heroesdata.stormmod", "base.stormdata", "GameData", "test.xml"));
+        fileStormMod.ModContainer.LoadedXmlFiles.Should().ContainSingle().Which.RelativePath.Should().Be(Path.Combine("heroesdata.stormmod", "base.stormdata", "gamedata", "test.xml"));
     }
 
     [TestMethod]
@@ -688,11 +686,11 @@ internal sealed class FileStormModTests
         // arrange
         _heroesSource.StormModFactory.Returns(new StormModFactory(_fileSystem));
 
-        string coreGameDataDirectoryPath = Path.Combine(_modsDirectoryPath, "core.stormmod", "base.stormdata", "GameData");
-        AddConstXmlFile(Path.Combine(coreGameDataDirectoryPath, "CoreData.xml"), "$CoreConst");
-        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "HeroesData.xml"), "$HeroesDataConst");
+        string coreGameDataDirectoryPath = Path.Combine(_modsDirectoryPath, "core.stormmod", "base.stormdata", "gamedata");
+        AddConstXmlFile(Path.Combine(coreGameDataDirectoryPath, "coredata.xml"), "$CoreConst");
+        AddConstXmlFile(Path.Combine(_gameDataDirectoryPath, "heroesdata.xml"), "$HeroesDataConst");
 
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "Includes.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "includes.xml"), new MockFileData(
             """
             <Includes>
               <Path value="Mods/Core.StormMod" />
@@ -711,8 +709,8 @@ internal sealed class FileStormModTests
             .Which.Should().BeEquivalentTo(new
             {
                 StormModName = "core",
-                RelativePath = Path.Combine("core.stormmod", "base.stormdata", "GameData", "CoreData.xml"),
-                FullPath = Path.Combine(coreGameDataDirectoryPath, "CoreData.xml"),
+                RelativePath = Path.Combine("core.stormmod", "base.stormdata", "gamedata", "coredata.xml"),
+                FullPath = Path.Combine(coreGameDataDirectoryPath, "coredata.xml"),
             });
     }
 
@@ -720,14 +718,14 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_StormModHasFiles_ModContainerListsLoadedFiles()
     {
         // arrange
-        string abilDataFilePath = Path.Combine(_gameDataDirectoryPath, "AbilData.xml");
-        string unitDataFilePath = Path.Combine(_gameDataDirectoryPath, "UnitData.xml");
-        string layoutFilePath = Path.Combine(_baseStormDataPath, "UI", "Layout", "GameUI.stormlayout");
-        string assetFilePath = Path.Combine(_stormModDirectoryPath, "base.stormassets", "Assets", "Icon.dds");
+        string abilDataFilePath = Path.Combine(_gameDataDirectoryPath, "abildata.xml");
+        string unitDataFilePath = Path.Combine(_gameDataDirectoryPath, "unitdata.xml");
+        string layoutFilePath = Path.Combine(_baseStormDataPath, "ui", "layout", "gameui.stormlayout");
+        string assetFilePath = Path.Combine(_stormModDirectoryPath, "base.stormassets", "assets", "icon.dds");
 
         AddConstXmlFile(unitDataFilePath, "$UnitConst");
         AddConstXmlFile(abilDataFilePath, "$AbilConst");
-        _fileSystem.AddFile(Path.Combine(_gameDataDirectoryPath, "Assets.txt"), new MockFileData("Key=Value"));
+        _fileSystem.AddFile(Path.Combine(_gameDataDirectoryPath, "assets.txt"), new MockFileData("Key=Value"));
         _fileSystem.AddFile(layoutFilePath, new MockFileData(string.Empty));
         _fileSystem.AddFile(assetFilePath, new MockFileData(string.Empty));
 
@@ -751,7 +749,7 @@ internal sealed class FileStormModTests
     public void LoadStormFiles_GameDataXmlFileCatalogFileDoesNotExist_DoesNotAddToLoadedXmlFiles()
     {
         // arrange
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "GameData.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "gamedata.xml"), new MockFileData(
             """
             <Includes>
               <Catalog path="GameData/Heroes/MissingData.xml" />
@@ -772,7 +770,7 @@ internal sealed class FileStormModTests
     {
         // arrange
         string filePath = Path.Combine(_stormModDirectoryPath, "enus.stormdata", "localizeddata", "gamestrings.txt");
-        _fileSystem.AddFile(Path.Combine(_stormModDirectoryPath, "enUS.StormData", "LocalizedData", "GameStrings.txt"), new MockFileData("Button/Name/Id1=Value1\nButton/Name/Empty="));
+        _fileSystem.AddFile(filePath, new MockFileData("Button/Name/Id1=Value1\nButton/Name/Empty="));
 
         FileStormMod fileStormMod = CreateFileStormMod();
 
@@ -842,7 +840,7 @@ internal sealed class FileStormModTests
         _stormModFactory.CreateFileStormMod(_heroesSource, Path.Combine(_modsDirectoryPath, "core.stormmod"), StormModType.Base).Returns(coreStormMod);
         _stormModFactory.CreateFileStormMod(_heroesSource, Path.Combine(_modsDirectoryPath, "heroes.stormmod"), StormModType.Base).Returns(heroesStormMod);
 
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "Includes.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "includes.xml"), new MockFileData(
             """
             <Includes>
               <Path value="Mods/Core.StormMod" />
@@ -871,7 +869,7 @@ internal sealed class FileStormModTests
     public void LoadStormGameStrings_StormFilesNotLoaded_DoesNotLoadIncludedStormMods()
     {
         // arrange
-        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "Includes.xml"), new MockFileData(
+        _fileSystem.AddFile(Path.Combine(_baseStormDataPath, "includes.xml"), new MockFileData(
             """
             <Includes>
               <Path value="Mods/Core.StormMod" />
