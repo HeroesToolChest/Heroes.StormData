@@ -76,7 +76,7 @@ internal sealed class LayeredAbilLinkCache
     }
 
     /// <summary>
-    /// Works out the indexes again from the entries of the <see cref="AbilLinkCache"/>s, base, then map, then custom.
+    /// Rebuilds the indexes from the entries of the <see cref="AbilLinkCache"/>s, base, then map, then custom.
     /// Called after the entries of any of them change.
     /// </summary>
     public void Rebuild()

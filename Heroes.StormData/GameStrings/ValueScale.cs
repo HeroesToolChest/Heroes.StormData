@@ -80,7 +80,7 @@ internal readonly struct ValueScale
     public int? Precision { get; }
 
     /// <summary>
-    /// Gets the formula that works out the value at a level, if it is known, e.g. <c>(scaled(31,0.0400390625)*48)</c>.
+    /// Gets the formula that calculates the value at a level, if it is known, e.g. <c>(scaled(31,0.0400390625)*48)</c>.
     /// Each operation is in parentheses, including the outermost one (see <see cref="StormFormulaTerm.GetFormula(string)"/>).
     /// </summary>
     public string? Formula { get; }

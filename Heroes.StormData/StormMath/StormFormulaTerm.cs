@@ -5,8 +5,8 @@ namespace Heroes.StormData.StormMath;
 /// e.g. <c>scaled(31,0.0400390625)*48</c>, where the scaling is the value the game stores.
 /// </summary>
 /// <remarks>
-/// The game scales each number from the data on its own, one level at a time, and only then works out the expression,
-/// so a formula is needed to work out the value at a level. Each operation is written in parentheses, since the game has no operator precedence.
+/// The game scales each number from the data on its own, one level at a time, and only then evaluates the expression,
+/// so a formula is needed to calculate the value at a level. Each operation is written in parentheses, since the game has no operator precedence.
 /// </remarks>
 internal readonly struct StormFormulaTerm
 {
