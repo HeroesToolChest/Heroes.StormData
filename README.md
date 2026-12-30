@@ -216,17 +216,17 @@ GameStringText text = stormCatalog.ParseGameString(raw);
 IReadOnlyDictionary<string, string> gameStrings = stormCatalog.GetGameStrings();
 ```
 
-`GameStringText` is from [Heroes.LocaleText](https://github.com/HeroesToolChest/Heroes.LocaleText). In a parsed gamestring, a value that changes with the hero's level is written as a level expression, `{{value:formula:precision}}`, followed by a scaling token in its own tag. For example, this is part of the `RawText` of the tooltip above:
+`GameStringText` is from [Heroes.LocaleText](https://github.com/HeroesToolChest/Heroes.LocaleText). In a parsed gamestring, a value that scales with the hero's level is written as a level expression, `{{value:formula:precision}}`, followed by a scaling token in its own tag. For example, this is part of the `RawText` of the tooltip above:
 
 ```
 restores <c val="#TooltipNumbers">{{55:scaled(55.3,0.0400390625):0}}</c><c val="#ColorGray">~~0.04~~</c> Health per second
 ```
 
-The value (`55`) is what the tooltip shows at level 0, and the scaling token (`~~0.04~~`) is how much the whole value changes from level 0 to level 1, as a fraction (`0.04` is 4%). The formula and precision are for working out the value at any level, as described in Heroes.LocaleText's [Calculating the Value at a Level](https://github.com/HeroesToolChest/Heroes.LocaleText#calculating-the-value-at-a-level). A value is only written as a level expression when its formula is known; otherwise the value is written on its own, before the scaling token.
+The value (`55`) is what the tooltip shows at level 0, and the scaling token (`~~0.04~~`) is how much the whole value changes from level 0 to level 1, as a fraction (`0.04` is 4%). The formula and precision are for calculating the value at any level, as described in Heroes.LocaleText's [Calculating the Value at a Level](https://github.com/HeroesToolChest/Heroes.LocaleText#calculating-the-value-at-a-level). A value is only written as a level expression when its formula is known; otherwise the value is written on its own, before the scaling token.
 
 Every `GameStringText` property keeps the level expressions by default. Each property has its own option to write just the value instead (see [Level Expressions](https://github.com/HeroesToolChest/Heroes.LocaleText#level-expressions)). Each call to `GetParsedGameString` or `ParseGameString` returns a new `GameStringText`, so setting its options doesn't affect any other.
 
-To parse text of another locale, pass its locale (e.g. `ParseGameString(text, StormLocale.FRFR)`). The values are written in the locale's number format, and the scaling text (e.g. `(+4% per level)`) in its language. A level expression's formula and precision, and the scaling token, are always in the invariant culture, whatever the locale.
+To parse text of another locale, pass its locale (e.g. `ParseGameString(text, StormLocale.FRFR)`). The values are written in the locale's number format, and the scaling text (e.g. `(+4% per level)`) in its language. The formula, the precision, and the scaling token always use a period.
 
 Pass `extractFontValues: true` to save the `val` values of the text's font style and constant tags in `FontStyleValues` and `FontConstantValues`.
 
